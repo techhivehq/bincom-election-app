@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>New Polling Unit</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        input, select, button { padding: 10px; margin: 5px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Question 3: Store Results for New Polling Unit</h1>
+    <a href="/">← Back to Home</a><br><br>
+
+    <form method="POST">
+        <label>Polling Unit Name:</label><br>
+        <input type="text" name="pu_name" required><br><br>
+
+        <label>LGA ID (1 or 2):</label><br>
+        <input type="number" name="lga_id" value="1" required><br><br>
+
+        <h3>Enter Party Results:</h3>
+        <label>PDP Score:</label><br>
+        <input type="number" name="pdp" value="0"><br><br>
+        
+        <label>DPP Score:</label><br>
+        <input type="number" name="dpp" value="0"><br><br>
+        
+        <label>ACN Score:</label><br>
+        <input type="number" name="acn" value="0"><br><br>
+
+        <button type="submit">Save New Polling Unit Results</button>
+    </form>
+</body>
+</html>

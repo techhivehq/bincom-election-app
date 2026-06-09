@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Polling Unit Results</title>
+    <style>
+        body { font-family: Arial; margin: 40px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 20px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        select, button { padding: 10px; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h1>Question 1: Individual Polling Unit Results</h1>
+    <a href="/">← Back to Home</a><br><br>
+
+    <form method="POST">
+        <label>Select Polling Unit:</label><br>
+        <select name="polling_unit_id" style="width: 400px;">
+            {% for pu in polling_units %}
+            <option value="{{ pu.uniqueid }}">{{ pu.polling_unit_name }} (ID: {{ pu.uniqueid }})</option>
+            {% endfor %}
+        </select><br><br>
+        <button type="submit">Show Results</button>
+    </form>
+
+    {% if result %}
+    <h2>Results for Selected Polling Unit</h2>
+    <table>
+        <tr>
+            <th>Party</th>
+            <th>Score</th>
+        </tr>
+        {% for row in result %}
+        <tr>
+            <td>{{ row.party_abbreviation }}</td>
+            <td>{{ row.party_score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+</body>
+</html>
